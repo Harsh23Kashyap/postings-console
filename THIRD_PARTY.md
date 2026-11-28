@@ -1,0 +1,9 @@
+# Sources and rights
+
+- **BMP:** Mallia, Suel and Tonellotto, [pisa-engine/BMP](https://github.com/pisa-engine/BMP/tree/67ad8c683fbc0c30145d1ee42c1dffbed8b12332), Apache License 2.0. The Rust dependency uses its native index types and builders. Own code implements the audited scorer, certificate, streaming subsetter and independent checks. The upstream checkout and compiled dependency sources are not redistributed here. Preserve the source attribution and upstream license when using that dependency.
+- **CIFF Hub:** [immutable release revision](https://huggingface.co/datasets/pisa-engine/ciff-hub/tree/b5378954a58cb1cc46019618451d6402cd65f8d6). The card declares Apache 2.0; this does not establish unrestricted rights in the underlying documents. The original MS MARCO collection has its own [non-commercial research notice](https://microsoft.github.io/msmarco/Notice.html). Raw indexes, query vectors, text and decoded postings remain local and are not part of the public package.
+- **Research papers:** author-hosted PDFs are cited and read locally. No paper PDF, page rendering or extracted text is redistributed. New explanatory drawings and plots are original work.
+- **Fonts:** Chivo, by Omnibus-Type, and Commissioner, by Kostas Bartsokas, are self-hosted under the SIL Open Font License 1.1. Their original license and source files accompany the font assets.
+- **NumPy and Rust libraries:** installed dependencies are resolved by requirements.txt and Cargo.lock. Their original sources/binaries are not bundled as owned code. Refer to each package's own license for downstream redistribution.
+
+The MIT license for original project code does not relicense any upstream source or dataset. Codex assisted with implementation, analysis and site design; experimental evidence and limitations are reported separately.

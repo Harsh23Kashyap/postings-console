@@ -1,0 +1,12 @@
+Font: Commissioner
+Designer: Kostas Bartsokas
+Licence: SIL Open Font License 1.1 (ofl/)
+Licence files: OFL.txt
+Source: https://fonts.google.com/specimen/Commissioner
+CSS2 request: https://fonts.googleapis.com/css2?family=Commissioner:slnt,wght@-12..0,100..900&display=swap
+Retrieved: 2026-11-28 (UTC) by fonts.py (/ui skill)
+Files:
+  commissioner-oblique-0deg-12deg-100-900-latin.woff2  (oblique 0deg 12deg 100 900, latin)
+  OFL.txt  (licence)
+
+Licence reminder: keep the licence file with the fonts; do not sell the fonts on their own.

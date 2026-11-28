@@ -1,0 +1,19 @@
+{
+  "scope": "source/schema/count preflight only; no query scores, bounds, outcomes or timings computed",
+  "documents": 100000,
+  "terms": 27646,
+  "postings": 10600966,
+  "cohort_queries": 1000,
+  "distinct_unprojected_terms_range": [
+    2,
+    23
+  ],
+  "distinct_projected_query_vectors": 1000,
+  "empty_projected_vectors": 0,
+  "maximum_query_weight": 32,
+  "maximum_safe_u32_dot_product": 534773760,
+  "known_background_workload_at_freeze": [
+    "Sanmi Koyejo frozen CPU development replay ongoing",
+    "brief unrelated authored Qwen float32 MPS preflight reported by coordinator"
+  ]
+}

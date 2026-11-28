@@ -41,6 +41,7 @@ def create():
             "results/cohort-manifest.json",
             "results/source-prefix.json",
             "results/index-metadata.json",
+            "results/input-preflight.json",
             "source/impacts/unicoil.ciff",
             "source/impacts/dev.pisa",
             "data/prefix.ciff",

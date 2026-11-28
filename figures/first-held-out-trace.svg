@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="724.716016pt" height="405.144pt" viewBox="0 0 724.716016 405.144" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="724.716016pt" height="405.144pt" viewBox="0 0 724.716016 405.144" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="plot-title" aria-describedby="plot-description"><title id="plot-title">Query 220087: recorded block bounds and ninth/tenth scores</title><desc id="plot-description">Query 220087, the first held-out trace selected by frozen hash order. Horizontal: evaluated blocks, not elapsed time. Vertical: integer score and upper bound. Certificate stop: 209 blocks; Alpha 1.00: 248; exact: 248. At the certificate stop the ninth current score is 4648, above the next unseen bound 4646. The bound and ninth/tenth-score curves are actual independently reconstructed measurements. The guarantee concerns exact-set membership, not relevance.</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>

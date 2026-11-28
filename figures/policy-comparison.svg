@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="781.750237pt" height="442.754344pt" viewBox="0 0 781.750237 442.754344" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="781.750237pt" height="442.754344pt" viewBox="0 0 781.750237 442.754344" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="plot-title" aria-describedby="plot-description"><title id="plot-title">Eight stopping policies: arithmetic work and exact-set overlap</title><desc id="plot-description">800 fixed held-out queries on a genuine 100,000-document prefix. Left: mean integer products, split into bound and scoring work. Right: mean and minimum exact top-ten set overlap; dashed threshold 90%. Exact BMP: 22,019.69 products, mean overlap 100.000%, minimum 100%. Alpha 0.25: 10,380.84 products, mean overlap 19.600%, minimum 0%. Alpha 0.50: 10,712.67 products, mean overlap 34.825%, minimum 0%. Alpha 0.75: 12,969.26 products, mean overlap 67.775%, minimum 0%. Alpha 0.90: 17,210.15 products, mean overlap 91.625%, minimum 10%. Alpha 0.95: 19,397.22 products, mean overlap 97.062%, minimum 30%. Alpha 1.00: 22,019.69 products, mean overlap 100.000%, minimum 100%. Certificate 90%: 21,529.25 products, mean overlap 99.375%, minimum 90%. Set overlap is not relevance or answer correctness.</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>

@@ -1,6 +1,8 @@
 """Export standalone figures from the validated numeric results."""
 
 import json
+import re
+from xml.sax.saxutils import escape
 from pathlib import Path
 import matplotlib
 
@@ -22,8 +24,19 @@ LABELS = {
 }
 
 
-def save(figure, name):
+def save(figure, name, title, description):
     figure.savefig(OUTPUT / f"{name}.svg", bbox_inches="tight", metadata={"Date": None})
+    svg_path = OUTPUT / f"{name}.svg"
+    svg = svg_path.read_text()
+    opening = re.search(r"<svg\b[^>]*>", svg)
+    if opening is None:
+        raise ValueError("Exported figure has no SVG root")
+    root = (
+        opening.group(0)[:-1]
+        + ' role="img" aria-labelledby="plot-title" aria-describedby="plot-description">'
+    )
+    labels = f'<title id="plot-title">{escape(title)}</title><desc id="plot-description">{escape(description)}</desc>'
+    svg_path.write_text(svg[: opening.start()] + root + labels + svg[opening.end() :])
     figure.savefig(OUTPUT / f"{name}.png", dpi=150, bbox_inches="tight")
     plt.close(figure)
 
@@ -102,7 +115,20 @@ def main():
         fontsize=10,
     )
     fig.subplots_adjust(top=0.87, wspace=0.2, bottom=0.22)
-    save(fig, "policy-comparison")
+    description = (
+        "800 fixed held-out queries on a genuine 100,000-document prefix. Left: mean integer products, split into bound and scoring work. Right: mean and minimum exact top-ten set overlap; dashed threshold 90%. "
+        + " ".join(
+            f"{LABELS[row['policy']]}: {row['mean_total_products']:,.2f} products, mean overlap {100 * row['mean_overlap']:.3f}%, minimum {100 * row['minimum_overlap']:.0f}%."
+            for row in metrics
+        )
+        + " Set overlap is not relevance or answer correctness."
+    )
+    save(
+        fig,
+        "policy-comparison",
+        "Eight stopping policies: arithmetic work and exact-set overlap",
+        description,
+    )
 
     manifest = json.loads((ROOT / "results/cohort-manifest.json").read_text())
     query = manifest["cohorts"]["test"][0]["query_id"]
@@ -171,7 +197,20 @@ def main():
         fontsize=10,
     )
     fig.subplots_adjust(bottom=0.23)
-    save(fig, "first-held-out-trace")
+    certificate_step = len(by_policy["certificate-90"])
+    point = trace[certificate_step - 1]
+    description = (
+        f"Query {query}, the first held-out trace selected by frozen hash order. Horizontal: evaluated blocks, not elapsed time. Vertical: integer score and upper bound. "
+        f"Certificate stop: {certificate_step} blocks; {LABELS[selected]}: {len(by_policy[selected])}; exact: {len(trace)}. "
+        f"At the certificate stop the ninth current score is {point['ninth_score']}, above the next unseen bound {point['next_bound']}. "
+        "The bound and ninth/tenth-score curves are actual independently reconstructed measurements. The guarantee concerns exact-set membership, not relevance."
+    )
+    save(
+        fig,
+        "first-held-out-trace",
+        f"Query {query}: recorded block bounds and ninth/tenth scores",
+        description,
+    )
     print(
         json.dumps(
             {

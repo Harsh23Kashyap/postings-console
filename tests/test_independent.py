@@ -17,7 +17,10 @@ SPEC.loader.exec_module(CHECK)
 class IndependentScorerTests(unittest.TestCase):
     def replay_fixture(self):
         scores = np.array([100] * 9 + [1] * 7 + [90] * 16, dtype=np.uint32)
-        with patch.object(CHECK, "DOCUMENTS", 32), patch.object(CHECK, "BLOCK_SIZE", 16):
+        with (
+            patch.object(CHECK, "DOCUMENTS", 32),
+            patch.object(CHECK, "BLOCK_SIZE", 16),
+        ):
             return CHECK.replay(scores, np.array([100, 90]), np.array([16, 16]), 1)[0]
 
     def measured_fixture(self):
@@ -28,18 +31,34 @@ class IndependentScorerTests(unittest.TestCase):
             for query in queries:
                 for offset in range(len(CHECK.POLICIES)):
                     policy = CHECK.POLICIES[(offset + repeat) % len(CHECK.POLICIES)]
-                    outcome = {key: copy.deepcopy(value) for key, value in expected[policy].items() if key != "overlap"}
+                    outcome = {
+                        key: copy.deepcopy(value)
+                        for key, value in expected[policy].items()
+                        if key != "overlap"
+                    }
                     outcome["counters"]["ordering_comparisons"] = 1
                     if repeat:
                         outcome["trace"] = []
-                    records.append({"query_id": query["id"], "repeat": repeat, "policy": policy,
-                                    "elapsed_ns": 150, "outcome": outcome})
+                    records.append(
+                        {
+                            "query_id": query["id"],
+                            "repeat": repeat,
+                            "policy": policy,
+                            "elapsed_ns": 150,
+                            "outcome": outcome,
+                        }
+                    )
         return queries, records, expected
 
     def test_real_membership_certificate_and_unsafe_alpha_are_distinct(self):
         scores = np.array([100] * 8 + [50] * 8 + [90] * 16, dtype=np.uint32)
-        with patch.object(CHECK, "DOCUMENTS", 32), patch.object(CHECK, "BLOCK_SIZE", 16):
-            outputs, positives = CHECK.replay(scores, np.array([100, 90]), np.array([16, 16]), 1)
+        with (
+            patch.object(CHECK, "DOCUMENTS", 32),
+            patch.object(CHECK, "BLOCK_SIZE", 16),
+        ):
+            outputs, positives = CHECK.replay(
+                scores, np.array([100, 90]), np.array([16, 16]), 1
+            )
         self.assertEqual(positives, 32)
         self.assertEqual(outputs["alpha-0.50"]["overlap"], 0.8)
         self.assertEqual(outputs["certificate-90"]["overlap"], 1.0)
@@ -47,16 +66,26 @@ class IndependentScorerTests(unittest.TestCase):
 
     def test_nine_members_stop_while_tenth_can_change(self):
         scores = np.array([100] * 9 + [1] * 7 + [90] * 16, dtype=np.uint32)
-        with patch.object(CHECK, "DOCUMENTS", 32), patch.object(CHECK, "BLOCK_SIZE", 16):
-            outputs, _ = CHECK.replay(scores, np.array([100, 90]), np.array([16, 16]), 1)
+        with (
+            patch.object(CHECK, "DOCUMENTS", 32),
+            patch.object(CHECK, "BLOCK_SIZE", 16),
+        ):
+            outputs, _ = CHECK.replay(
+                scores, np.array([100, 90]), np.array([16, 16]), 1
+            )
         self.assertEqual(outputs["certificate-90"]["overlap"], 0.9)
         self.assertEqual(outputs["certificate-90"]["certified_members"], 9)
         self.assertEqual(outputs["certificate-90"]["counters"]["bound_products"], 2)
         self.assertEqual(outputs["certificate-90"]["counters"]["scoring_products"], 16)
 
     def test_zero_scores_use_canonical_document_ids_and_exhaustion(self):
-        with patch.object(CHECK, "DOCUMENTS", 31), patch.object(CHECK, "BLOCK_SIZE", 16):
-            outputs, positives = CHECK.replay(np.zeros(31, dtype=np.uint32), np.zeros(2), np.zeros(2), 0)
+        with (
+            patch.object(CHECK, "DOCUMENTS", 31),
+            patch.object(CHECK, "BLOCK_SIZE", 16),
+        ):
+            outputs, positives = CHECK.replay(
+                np.zeros(31, dtype=np.uint32), np.zeros(2), np.zeros(2), 0
+            )
         self.assertEqual(positives, 0)
         for row in outputs.values():
             self.assertEqual([hit["document"] for hit in row["hits"]], list(range(10)))
@@ -64,10 +93,20 @@ class IndependentScorerTests(unittest.TestCase):
             self.assertEqual(row["certified_members"], 10)
 
     def test_quantized_dot_products_and_oov_counter(self):
-        vocabulary = {"a": (np.array([0, 20], dtype=np.uint32), np.array([255, 200], dtype=np.uint32)),
-                      "b": (np.array([0], dtype=np.uint32), np.array([200], dtype=np.uint32))}
-        with patch.object(CHECK, "DOCUMENTS", 32), patch.object(CHECK, "BLOCK_SIZE", 16):
-            scores, bounds, products, matched = CHECK.exhaustive_and_bounds("a a b missing", vocabulary)
+        vocabulary = {
+            "a": (
+                np.array([0, 20], dtype=np.uint32),
+                np.array([255, 200], dtype=np.uint32),
+            ),
+            "b": (np.array([0], dtype=np.uint32), np.array([200], dtype=np.uint32)),
+        }
+        with (
+            patch.object(CHECK, "DOCUMENTS", 32),
+            patch.object(CHECK, "BLOCK_SIZE", 16),
+        ):
+            scores, bounds, products, matched = CHECK.exhaustive_and_bounds(
+                "a a b missing", vocabulary
+            )
         self.assertEqual(int(scores[0]), 710)
         self.assertEqual(int(scores[20]), 400)
         self.assertEqual(bounds.tolist(), [710, 400])
@@ -85,7 +124,14 @@ class IndependentScorerTests(unittest.TestCase):
         valid = records[0]["outcome"]
         target = expected["exact"]
         CHECK.check_outcome(valid, target, True)
-        for key in ("block", "bound", "next_bound", "kth_score", "ninth_score", "scoring_products"):
+        for key in (
+            "block",
+            "bound",
+            "next_bound",
+            "kth_score",
+            "ninth_score",
+            "scoring_products",
+        ):
             bad = copy.deepcopy(valid)
             original = bad["trace"][0][key]
             bad["trace"][0][key] = 7 if original is None else original + 1
@@ -130,14 +176,31 @@ class IndependentScorerTests(unittest.TestCase):
             body = "".join(f"{key}:{value}\n" for key, value in source.items()).encode()
             (root / "source/impacts/dev.pisa").write_bytes(body)
             source_hash = hashlib.sha256(body).hexdigest()
+
             def key(query_id):
-                return hashlib.sha256(f"torsten-suel-bmp-v1:{query_id}".encode()).hexdigest()
+                return hashlib.sha256(
+                    f"torsten-suel-bmp-v1:{query_id}".encode()
+                ).hexdigest()
+
             ordered = sorted(source, key=key)
-            manifest = {"namespace": "torsten-suel-bmp-v1", "total_source_queries": 1001,
-                "source_query_sha256": source_hash, "source_token_range": [2, 2], "cohorts": {}}
+            manifest = {
+                "namespace": "torsten-suel-bmp-v1",
+                "total_source_queries": 1001,
+                "source_query_sha256": source_hash,
+                "source_token_range": [2, 2],
+                "cohorts": {},
+            }
             for name, ids in (("dev", ordered[:200]), ("test", ordered[200:1000])):
-                manifest["cohorts"][name] = [{"query_id": query_id, "split_hash": key(query_id)} for query_id in ids]
-                (root / f"data/queries-{name}.jsonl").write_text("".join(json.dumps({"id": query_id, "query": source[query_id]}) + "\n" for query_id in ids))
+                manifest["cohorts"][name] = [
+                    {"query_id": query_id, "split_hash": key(query_id)}
+                    for query_id in ids
+                ]
+                (root / f"data/queries-{name}.jsonl").write_text(
+                    "".join(
+                        json.dumps({"id": query_id, "query": source[query_id]}) + "\n"
+                        for query_id in ids
+                    )
+                )
             (root / "results/cohort-manifest.json").write_text(json.dumps(manifest))
             self.assertEqual(len(CHECK.load_queries("test", root, source_hash)), 800)
             path = root / "data/queries-dev.jsonl"

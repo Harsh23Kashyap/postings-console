@@ -25,23 +25,43 @@ class AnalysisTests(unittest.TestCase):
         self.assertIsNone(empty["relative_reduction_95"])
         self.assertEqual(empty["undefined_relative_bootstrap_draws"], 2000)
 
-    def test_development_selection_rejects_one_bad_query_and_breaks_ties_conservatively(self):
+    def test_development_selection_rejects_one_bad_query_and_breaks_ties_conservatively(
+        self,
+    ):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "results").mkdir()
             rows = []
             for index in range(200):
                 for policy in ANALYSIS.POLICIES:
-                    products = {"exact": 40, "alpha-0.25": 1, "alpha-0.50": 10, "alpha-0.75": 10,
-                                "alpha-0.90": 20, "alpha-0.95": 30, "alpha-1.00": 40, "certificate-90": 0}[policy]
-                    rows.append({"query_id": str(index), "policy": policy, "total_products": products,
-                                 "overlap": 0.8 if index == 0 and policy == "alpha-0.25" else 1.0})
+                    products = {
+                        "exact": 40,
+                        "alpha-0.25": 1,
+                        "alpha-0.50": 10,
+                        "alpha-0.75": 10,
+                        "alpha-0.90": 20,
+                        "alpha-0.95": 30,
+                        "alpha-1.00": 40,
+                        "certificate-90": 0,
+                    }[policy]
+                    rows.append(
+                        {
+                            "query_id": str(index),
+                            "policy": policy,
+                            "total_products": products,
+                            "overlap": 0.8
+                            if index == 0 and policy == "alpha-0.25"
+                            else 1.0,
+                        }
+                    )
             (root / "results/dev-cases.json").write_text(json.dumps(rows))
             (root / "results/dev-validation.json").write_text('{"passed":true}')
             with patch.object(ANALYSIS, "ROOT", root):
                 with contextlib.redirect_stdout(io.StringIO()):
                     ANALYSIS.choose()
-                result = json.loads((root / "results/development-choice.json").read_text())
+                result = json.loads(
+                    (root / "results/development-choice.json").read_text()
+                )
                 self.assertEqual(result["selected_policy"], "alpha-0.75")
                 with self.assertRaises(ValueError):
                     ANALYSIS.choose()

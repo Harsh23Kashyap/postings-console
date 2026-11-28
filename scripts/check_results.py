@@ -9,8 +9,14 @@ import statistics
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ALPHAS = {"alpha-0.25": (25, 100), "alpha-0.50": (50, 100), "alpha-0.75": (75, 100),
-          "alpha-0.90": (90, 100), "alpha-0.95": (95, 100), "alpha-1.00": (1, 1)}
+ALPHAS = {
+    "alpha-0.25": (25, 100),
+    "alpha-0.50": (50, 100),
+    "alpha-0.75": (75, 100),
+    "alpha-0.90": (90, 100),
+    "alpha-0.95": (95, 100),
+    "alpha-1.00": (1, 1),
+}
 POLICIES = ["exact", *ALPHAS, "certificate-90"]
 BLOCK_SIZE = 64
 DOCUMENTS = 100_000
@@ -47,20 +53,36 @@ def load_queries(split, root=ROOT, source_sha=QUERY_SHA256):
             raise AssertionError("Malformed/duplicate source query ID")
         source[query_id] = query
         lengths.append(len(query.split()))
+
     def key(query_id):
         return hashlib.sha256(("torsten-suel-bmp-v1:" + query_id).encode()).hexdigest()
+
     ordered = sorted(source, key=key)
     if len(ordered) < 1000:
         raise AssertionError("Missing frozen query cohort")
     cohorts = {"dev": ordered[:200], "test": ordered[200:1000]}
-    expected_manifest = {"namespace": "torsten-suel-bmp-v1", "total_source_queries": len(source),
-        "source_query_sha256": source_sha, "source_token_range": [min(lengths), max(lengths)],
-        "cohorts": {name: [{"query_id": query_id, "split_hash": key(query_id)} for query_id in ids]
-                    for name, ids in cohorts.items()}}
-    equal_typed(json.loads((root / "results/cohort-manifest.json").read_text()), expected_manifest)
+    expected_manifest = {
+        "namespace": "torsten-suel-bmp-v1",
+        "total_source_queries": len(source),
+        "source_query_sha256": source_sha,
+        "source_token_range": [min(lengths), max(lengths)],
+        "cohorts": {
+            name: [
+                {"query_id": query_id, "split_hash": key(query_id)} for query_id in ids
+            ]
+            for name, ids in cohorts.items()
+        },
+    }
+    equal_typed(
+        json.loads((root / "results/cohort-manifest.json").read_text()),
+        expected_manifest,
+    )
     queries = []
     for name, ids in cohorts.items():
-        rows = [json.loads(line) for line in (root / f"data/queries-{name}.jsonl").read_text().splitlines()]
+        rows = [
+            json.loads(line)
+            for line in (root / f"data/queries-{name}.jsonl").read_text().splitlines()
+        ]
         expected = [{"id": query_id, "query": source[query_id]} for query_id in ids]
         equal_typed(rows, expected)
         if name == split:
@@ -69,8 +91,12 @@ def load_queries(split, root=ROOT, source_sha=QUERY_SHA256):
 
 
 def group_records(rows, queries):
-    expected = [(repeat, query["id"], POLICIES[(offset + repeat) % len(POLICIES)])
-                for repeat in range(3) for query in queries for offset in range(len(POLICIES))]
+    expected = [
+        (repeat, query["id"], POLICIES[(offset + repeat) % len(POLICIES)])
+        for repeat in range(3)
+        for query in queries
+        for offset in range(len(POLICIES))
+    ]
     signature = []
     grouped = defaultdict(lambda: defaultdict(list))
     for row in rows:
@@ -78,7 +104,11 @@ def group_records(rows, queries):
             raise AssertionError("Changed measured record schema")
         if type(row["elapsed_ns"]) is not int or not 0 <= row["elapsed_ns"] < 2**128:
             raise AssertionError("Timing must be a finite nonnegative u128 integer")
-        if type(row["repeat"]) is not int or type(row["query_id"]) is not str or type(row["policy"]) is not str:
+        if (
+            type(row["repeat"]) is not int
+            or type(row["query_id"]) is not str
+            or type(row["policy"]) is not str
+        ):
             raise AssertionError("Changed record identity types")
         signature.append((row["repeat"], row["query_id"], row["policy"]))
         grouped[row["query_id"]][row["policy"]].append(row)
@@ -112,11 +142,11 @@ def fields(raw):
             value, position = integer(raw, position)
         elif kind in (1, 5):
             length = 8 if kind == 1 else 4
-            value = raw[position:position + length]
+            value = raw[position : position + length]
             position += length
         elif kind == 2:
             length, position = integer(raw, position)
-            value = raw[position:position + length]
+            value = raw[position : position + length]
             if len(value) != length:
                 raise ValueError("Truncated protobuf field")
             position += length
@@ -163,13 +193,21 @@ def load_postings(path):
                     posting = dict(fields(value))
                     document += posting.get(1, 0)
                     impact = posting.get(2, 0)
-                    if not 0 <= document < DOCUMENTS or not 0 <= impact <= 255 or ids and document <= ids[-1]:
+                    if (
+                        not 0 <= document < DOCUMENTS
+                        or not 0 <= impact <= 255
+                        or ids
+                        and document <= ids[-1]
+                    ):
                         raise ValueError("Invalid retained posting")
                     ids.append(document)
                     impacts.append(impact)
             if term is None or term in vocabulary:
                 raise ValueError("Missing or duplicate vocabulary term")
-            vocabulary[term] = (np.array(ids, dtype=np.uint32), np.array(impacts, dtype=np.uint32))
+            vocabulary[term] = (
+                np.array(ids, dtype=np.uint32),
+                np.array(impacts, dtype=np.uint32),
+            )
             total += len(ids)
         for document in range(DOCUMENTS):
             record = dict(fields(frame(stream)))
@@ -183,8 +221,10 @@ def load_postings(path):
 def weights(text):
     counts = Counter(text.split())
     maximum = max(counts.values(), default=0)
-    return {term: ((count * 32 + maximum - 1) // maximum if maximum > 32 else count)
-            for term, count in counts.items()}
+    return {
+        term: ((count * 32 + maximum - 1) // maximum if maximum > 32 else count)
+        for term, count in counts.items()
+    }
 
 
 def exhaustive_and_bounds(text, vocabulary):
@@ -213,18 +253,31 @@ def replay(scores, bounds, products, matched):
     cumulative_products = 0
     documents_scored = 0
     truth_ids = np.lexsort((np.arange(DOCUMENTS), -scores.astype(np.int64)))[:10]
-    truth = [{"document": int(document), "score": int(scores[document])} for document in truth_ids]
+    truth = [
+        {"document": int(document), "score": int(scores[document])}
+        for document in truth_ids
+    ]
     truth_set = set(map(int, truth_ids))
     for step, raw_block in enumerate(order):
         block = int(raw_block)
         ids = range(block * BLOCK_SIZE, min((block + 1) * BLOCK_SIZE, DOCUMENTS))
-        current = sorted(current + [(-int(scores[document]), document) for document in ids])[:10]
+        current = sorted(
+            current + [(-int(scores[document]), document) for document in ids]
+        )[:10]
         cumulative_products += int(products[block])
         documents_scored += min(BLOCK_SIZE, DOCUMENTS - block * BLOCK_SIZE)
         unseen = int(bounds[order[step + 1]]) if step + 1 < len(order) else None
         kth, ninth = -current[-1][0], -current[-2][0]
-        steps.append({"block": block, "bound": int(bounds[block]), "next_bound": unseen,
-                      "kth_score": kth, "ninth_score": ninth, "scoring_products": int(products[block])})
+        steps.append(
+            {
+                "block": block,
+                "bound": int(bounds[block]),
+                "next_bound": unseen,
+                "kth_score": kth,
+                "ninth_score": ninth,
+                "scoring_products": int(products[block]),
+            }
+        )
         for policy in POLICIES:
             if policy in outcomes:
                 continue
@@ -234,17 +287,33 @@ def replay(scores, bounds, products, matched):
                 numerator, denominator = ALPHAS.get(policy, (1, 1))
                 stop = unseen is None or kth * denominator > unseen * numerator
             if stop:
-                hits = [{"document": document, "score": -negative} for negative, document in current]
+                hits = [
+                    {"document": document, "score": -negative}
+                    for negative, document in current
+                ]
                 overlap = len({hit["document"] for hit in hits} & truth_set) / 10
-                outcomes[policy] = {"hits": hits, "overlap": overlap, "next_bound": unseen,
-                    "certified_members": 10 if unseen is None else sum(hit["score"] > unseen for hit in hits),
+                outcomes[policy] = {
+                    "hits": hits,
+                    "overlap": overlap,
+                    "next_bound": unseen,
+                    "certified_members": 10
+                    if unseen is None
+                    else sum(hit["score"] > unseen for hit in hits),
                     "trace": list(steps),
-                    "counters": {"bound_products": matched * len(bounds), "scoring_products": cumulative_products,
-                        "blocks_scored": step + 1, "documents_scored": documents_scored,
-                        "threshold_checks": step + 1 if unseen is not None else step}}
+                    "counters": {
+                        "bound_products": matched * len(bounds),
+                        "scoring_products": cumulative_products,
+                        "blocks_scored": step + 1,
+                        "documents_scored": documents_scored,
+                        "threshold_checks": step + 1 if unseen is not None else step,
+                    },
+                }
         if len(outcomes) == len(POLICIES):
             break
-    if outcomes["exact"]["hits"] != truth or outcomes["certificate-90"]["overlap"] < 0.9:
+    if (
+        outcomes["exact"]["hits"] != truth
+        or outcomes["certificate-90"]["overlap"] < 0.9
+    ):
         raise AssertionError("Independent exact/certificate invariant failed")
     return outcomes, int(np.count_nonzero(scores))
 
@@ -273,7 +342,9 @@ def check_split(split):
     output, traces = [], []
     checks = 0
     for number, query in enumerate(queries):
-        scores, bounds, products, matched = exhaustive_and_bounds(query["query"], vocabulary)
+        scores, bounds, products, matched = exhaustive_and_bounds(
+            query["query"], vocabulary
+        )
         expected, positives = replay(scores, bounds, products, matched)
         for policy in POLICIES:
             measured = records[query["id"]][policy]
@@ -287,28 +358,67 @@ def check_split(split):
                 checks += 3 + len(target["counters"]) + len(actual["trace"]) * 6
                 if trace_required:
                     traced = actual["trace"]
-                    traces.append({"query_id": query["id"], "split": split, "policy": policy, "blocks": traced})
+                    traces.append(
+                        {
+                            "query_id": query["id"],
+                            "split": split,
+                            "policy": policy,
+                            "blocks": traced,
+                        }
+                    )
             counters = measured[0]["outcome"]["counters"]
-            output.append({"query_id": query["id"], "split": split, "policy": policy,
-                "overlap": expected[policy]["overlap"], "hits": expected[policy]["hits"],
-                "positive_documents": positives, "matched_query_terms": matched,
-                "certified_members": expected[policy]["certified_members"], "next_bound": expected[policy]["next_bound"],
-                **counters, "total_products": counters["bound_products"] + counters["scoring_products"],
-                "elapsed_ns": [record["elapsed_ns"] for record in sorted(measured, key=lambda row: row["repeat"])],
-                "median_elapsed_ns": statistics.median(record["elapsed_ns"] for record in measured)})
+            output.append(
+                {
+                    "query_id": query["id"],
+                    "split": split,
+                    "policy": policy,
+                    "overlap": expected[policy]["overlap"],
+                    "hits": expected[policy]["hits"],
+                    "positive_documents": positives,
+                    "matched_query_terms": matched,
+                    "certified_members": expected[policy]["certified_members"],
+                    "next_bound": expected[policy]["next_bound"],
+                    **counters,
+                    "total_products": counters["bound_products"]
+                    + counters["scoring_products"],
+                    "elapsed_ns": [
+                        record["elapsed_ns"]
+                        for record in sorted(measured, key=lambda row: row["repeat"])
+                    ],
+                    "median_elapsed_ns": statistics.median(
+                        record["elapsed_ns"] for record in measured
+                    ),
+                }
+            )
         if number % 25 == 0:
-            print(json.dumps({"split": split, "independent_queries_checked": number + 1}), flush=True)
+            print(
+                json.dumps({"split": split, "independent_queries_checked": number + 1}),
+                flush=True,
+            )
     target = ROOT / f"results/{split}-cases.json"
     target.write_text(json.dumps(output, separators=(",", ":")) + "\n")
-    (ROOT / f"results/{split}-traces.json").write_text(json.dumps(traces, separators=(",", ":")) + "\n")
-    report = {"split": split, "queries": len(queries), "policies": len(POLICIES), "measurement_repeats": 3,
-              "independent_checks": checks, "retained_postings": postings, "vocabulary": len(vocabulary),
-              "trace_validation": "all six per-step fields and required presence independently reconstructed",
-              "ordering_counter_scope": "nonnegative integer and identical across repeats; standard-library sort comparisons are not independently recounted",
-              "cohort_validation": "full immutable source query hash, all 1000 split identities/order/content and ordered measurement signatures",
-              "measured_file_sha256": hashlib.file_digest(path.open("rb"), "sha256").hexdigest(),
-              "passed": True}
-    (ROOT / f"results/{split}-validation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (ROOT / f"results/{split}-traces.json").write_text(
+        json.dumps(traces, separators=(",", ":")) + "\n"
+    )
+    report = {
+        "split": split,
+        "queries": len(queries),
+        "policies": len(POLICIES),
+        "measurement_repeats": 3,
+        "independent_checks": checks,
+        "retained_postings": postings,
+        "vocabulary": len(vocabulary),
+        "trace_validation": "all six per-step fields and required presence independently reconstructed",
+        "ordering_counter_scope": "nonnegative integer and identical across repeats; standard-library sort comparisons are not independently recounted",
+        "cohort_validation": "full immutable source query hash, all 1000 split identities/order/content and ordered measurement signatures",
+        "measured_file_sha256": hashlib.file_digest(
+            path.open("rb"), "sha256"
+        ).hexdigest(),
+        "passed": True,
+    }
+    (ROOT / f"results/{split}-validation.json").write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
     print(json.dumps(report))
 
 

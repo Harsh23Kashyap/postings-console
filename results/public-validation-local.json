@@ -1,0 +1,1 @@
+{"status": "passed", "case_policy_rows": 8000, "measurement_repeats_per_row": 3, "policy_summaries": 8, "paired_bootstrap_draws_recounted": 6000, "frozen_files_checked": 33, "private_frozen_files_absent": [], "raw_CIFF_parity": "separate locally preserved dev/test validation; not repeated by this public numerical recount"}

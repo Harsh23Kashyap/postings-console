@@ -1,0 +1,38 @@
+{
+  "recorded_at_utc": "2026-11-28T02:05:36.144415+00:00",
+  "scope": "context recorded after native measurement; file creation/modification times bound serialization, not exact timing-window timestamps",
+  "development_choice_commit": "c65d4c9",
+  "prospective_freeze_commit": "5ebf5a842da05dfa3a07e4efde901b638361a426",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "compiler": "rustc 1.100.0-nightly (17fd5b8a3 2026-08-28)\nbinary: rustc\ncommit-hash: 17fd5b8a37b6667b6cc137f3cc35f09759768a3b\ncommit-date: 2026-08-28\nhost: aarch64-apple-darwin\nrelease: 1.100.0-nightly\nLLVM version: 23.1.0\n",
+  "hardware": {
+    "model": "Mac16,8",
+    "cpu": "Apple M4 Pro",
+    "logical_cpus": 12
+  },
+  "known_shared_workload": [
+    "Sanmi Koyejo frozen CPU development replay was already running before the freeze and continued independently",
+    "Brief unrelated authored Qwen float32 MPS preflight completed before held-out timing; its exact overlap with earlier phases was not instrumented",
+    "Coordinator deferred new heavy/MPS jobs until held-out timing completion; ordinary browsers, filesystem and desktop activity continued"
+  ],
+  "isolation": "not isolated; warm resident-index latency is secondary, product counts primary",
+  "repeats_per_query": 3,
+  "threads_per_search": 1,
+  "files": [
+    {
+      "split": "dev",
+      "record_count": 4800,
+      "numeric_output_bytes": 3149743,
+      "file_created_after_warmup_utc": "2026-11-28T02:02:18.174219+00:00",
+      "file_modified_after_trace_serialization_utc": "2026-11-28T02:02:21.537366+00:00"
+    },
+    {
+      "split": "test",
+      "record_count": 19200,
+      "numeric_output_bytes": 12133086,
+      "file_created_after_warmup_utc": "2026-11-28T02:04:51.778175+00:00",
+      "file_modified_after_trace_serialization_utc": "2026-11-28T02:05:13.822897+00:00"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "primary": {
+    "status": "missed",
+    "conditions": {
+      "zero_certificate_violations": true,
+      "at_least_20_percent_fewer_mean_products_vs_exact": false
+    },
+    "certificate_violations": 0,
+    "vs_exact": {
+      "paired_mean_difference": -490.4375,
+      "difference_95": [
+        -574.1707187499985,
+        -413.3923125000016
+      ],
+      "relative_reduction": 0.022272684645579632,
+      "relative_reduction_95": [
+        0.019162672371355945,
+        0.025722380949375078
+      ],
+      "undefined_relative_bootstrap_draws": 0,
+      "resamples": 2000,
+      "seed": 20261128,
+      "unit": "query, with measurement repeats grouped"
+    },
+    "vs_development_selected_alpha": {
+      "paired_mean_difference": -490.4375,
+      "difference_95": [
+        -574.1707187499985,
+        -413.3923125000016
+      ],
+      "relative_reduction": 0.022272684645579632,
+      "relative_reduction_95": [
+        0.019162672371355945,
+        0.025722380949375078
+      ],
+      "undefined_relative_bootstrap_draws": 0,
+      "resamples": 2000,
+      "seed": 20261128,
+      "unit": "query, with measurement repeats grouped"
+    }
+  },
+  "selected_alpha": "alpha-1.00",
+  "held_out_queries": 800,
+  "development_queries": 200,
+  "documents": 100000,
+  "block_size": 64,
+  "k": 10,
+  "certificate_members": 9,
+  "metrics": [
+    {
+      "policy": "exact",
+      "queries": 800,
+      "mean_overlap": 1.0,
+      "minimum_overlap": 1.0,
+      "below_90_percent": 0,
+      "mean_total_products": 22019.685,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 11805.48,
+      "mean_blocks_scored": 125.2475,
+      "mean_documents_scored": 8012.92,
+      "median_query_latency_ms": 0.38941650000000005,
+      "p95_query_latency_ms": 3.9836124999999947,
+      "mean_query_latency_ms": 0.9968644387500001
+    },
+    {
+      "policy": "alpha-0.25",
+      "queries": 800,
+      "mean_overlap": 0.196,
+      "minimum_overlap": 0.0,
+      "below_90_percent": 790,
+      "mean_total_products": 10380.8425,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 166.6375,
+      "mean_blocks_scored": 2.6475,
+      "mean_documents_scored": 169.36,
+      "median_query_latency_ms": 0.13022899999999998,
+      "p95_query_latency_ms": 0.2886642499999996,
+      "mean_query_latency_ms": 0.15850407749999998
+    },
+    {
+      "policy": "alpha-0.50",
+      "queries": 800,
+      "mean_overlap": 0.34825,
+      "minimum_overlap": 0.0,
+      "below_90_percent": 777,
+      "mean_total_products": 10712.675,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 498.47,
+      "mean_blocks_scored": 6.94875,
+      "mean_documents_scored": 444.48,
+      "median_query_latency_ms": 0.136417,
+      "p95_query_latency_ms": 0.37724584999999977,
+      "mean_query_latency_ms": 0.18465150375
+    },
+    {
+      "policy": "alpha-0.75",
+      "queries": 800,
+      "mean_overlap": 0.6777500000000001,
+      "minimum_overlap": 0.0,
+      "below_90_percent": 601,
+      "mean_total_products": 12969.25625,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 2755.05125,
+      "mean_blocks_scored": 31.59625,
+      "mean_documents_scored": 2021.28,
+      "median_query_latency_ms": 0.18016700000000002,
+      "p95_query_latency_ms": 0.9053193499999991,
+      "mean_query_latency_ms": 0.33152945500000003
+    },
+    {
+      "policy": "alpha-0.90",
+      "queries": 800,
+      "mean_overlap": 0.91625,
+      "minimum_overlap": 0.1,
+      "below_90_percent": 167,
+      "mean_total_products": 17210.145,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 6995.94,
+      "mean_blocks_scored": 74.8625,
+      "mean_documents_scored": 4789.64,
+      "median_query_latency_ms": 0.2629165,
+      "p95_query_latency_ms": 2.3879788499999988,
+      "mean_query_latency_ms": 0.6437173412499999
+    },
+    {
+      "policy": "alpha-0.95",
+      "queries": 800,
+      "mean_overlap": 0.970625,
+      "minimum_overlap": 0.3,
+      "below_90_percent": 43,
+      "mean_total_products": 19397.22,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 9183.015,
+      "mean_blocks_scored": 97.4825,
+      "mean_documents_scored": 6236.56,
+      "median_query_latency_ms": 0.301875,
+      "p95_query_latency_ms": 2.5206226,
+      "mean_query_latency_ms": 0.7350398162499999
+    },
+    {
+      "policy": "alpha-1.00",
+      "queries": 800,
+      "mean_overlap": 1.0,
+      "minimum_overlap": 1.0,
+      "below_90_percent": 0,
+      "mean_total_products": 22019.685,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 11805.48,
+      "mean_blocks_scored": 125.2475,
+      "mean_documents_scored": 8012.92,
+      "median_query_latency_ms": 0.3581255,
+      "p95_query_latency_ms": 3.6642461499999994,
+      "mean_query_latency_ms": 0.9817204100000001
+    },
+    {
+      "policy": "certificate-90",
+      "queries": 800,
+      "mean_overlap": 0.99375,
+      "minimum_overlap": 0.9,
+      "below_90_percent": 0,
+      "mean_total_products": 21529.2475,
+      "mean_bound_products": 10214.205,
+      "mean_scoring_products": 11315.0425,
+      "mean_blocks_scored": 119.1975,
+      "mean_documents_scored": 7625.88,
+      "median_query_latency_ms": 0.34339600000000003,
+      "p95_query_latency_ms": 3.249398549999996,
+      "mean_query_latency_ms": 0.916517155
+    }
+  ],
+  "latency_vs_exact_ns": {
+    "paired_mean_difference": -80347.28375,
+    "difference_95": [
+      -213293.95340625005,
+      46573.92340624997
+    ],
+    "relative_reduction": 0.08060001001816253,
+    "relative_reduction_95": [
+      -0.05002402247446121,
+      0.19799143552056916
+    ],
+    "undefined_relative_bootstrap_draws": 0,
+    "resamples": 2000,
+    "seed": 20261128,
+    "unit": "query, with measurement repeats grouped"
+  },
+  "zero_positive_queries": 0,
+  "machine": {
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64"
+  },
+  "timing_scope": "single-thread native resident-index requests; all query preparation, bounds, ordering, scoring, heap and output construction included; shared Mac with uncontrolled background work",
+  "quality_scope": "exact-set overlap on the genuine 100k BP-order prefix, not relevance or full-corpus paper performance",
+  "bootstrap_scope": "query-paired percentile intervals conditional on this fixed local cohort and fitted development choice"
+}

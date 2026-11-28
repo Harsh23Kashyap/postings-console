@@ -1,0 +1,14 @@
+{
+  "split": "test",
+  "queries": 800,
+  "policies": 8,
+  "measurement_repeats": 3,
+  "independent_checks": 166590,
+  "retained_postings": 10600966,
+  "vocabulary": 27646,
+  "trace_validation": "all six per-step fields and required presence independently reconstructed",
+  "ordering_counter_scope": "nonnegative integer and identical across repeats; standard-library sort comparisons are not independently recounted",
+  "cohort_validation": "full immutable source query hash, all 1000 split identities/order/content and ordered measurement signatures",
+  "measured_file_sha256": "ca4497376b1a35c96dfa8c3509ee5a182cf2ec8be1eb14a322ced4f07025c839",
+  "passed": true
+}

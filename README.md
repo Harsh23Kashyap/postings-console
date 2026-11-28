@@ -1,5 +1,7 @@
 # Postings Console
 
+[Open the console](https://harsh23kashyap.github.io/postings-console/) · [Repository](https://github.com/Harsh23Kashyap/postings-console)
+
 A bounded learned-sparse retrieval study and interactive search replay, built around the native BMP index from Mallia, Suel and Tonellotto's [SIGIR 2024 paper](https://doi.org/10.1145/3626772.3657906).
 
 The extension stops once nine current results are provably members of the exact top ten. It compares that certificate with exact search and six fixed-alpha controls on the same quantized scores, index and audited native driver. The guarantee concerns set membership, not relevance or answer correctness. This is an application of the paper's pruning mechanism on a genuine bounded index, with no claim of a new general algorithm or a reproduction of its full-corpus speedups.

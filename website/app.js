@@ -23,6 +23,8 @@
   };
   const $ = (id) => document.getElementById(id);
   const integer = (value) => new Intl.NumberFormat("en-US").format(value);
+  const blockCount = (value) =>
+    `${integer(value)} ${value === 1 ? "block" : "blocks"}`;
   const percent = (value) => `${(value * 100).toFixed(1)}%`;
   const time = (value) =>
     value < 1e6
@@ -223,7 +225,7 @@
     if (!trace) return;
     const result = trace.policies[state.policy];
     $("case-status").textContent =
-      `Loaded query ${trace.id}, ${names[state.policy]}; ${result.blocks_scored} blocks evaluated, ${Math.round(result.overlap * 10)} of the exhaustive top ten retained.`;
+      `Loaded query ${trace.id}, ${names[state.policy]}; ${blockCount(result.blocks_scored)} evaluated, ${Math.round(result.overlap * 10)} of the exhaustive top ten retained.`;
   }
 
   function renderTrace() {
@@ -256,13 +258,17 @@
       x,
       y,
     );
+    const lonePoints =
+      steps.length === 1
+        ? `<circle class="single-sample" cx="${x(0)}" cy="${y(current.next_bound ?? 0)}" r="5" fill="#536367"/><circle class="single-sample" cx="${x(0)}" cy="${y(current.kth_score ?? 0)}" r="7" fill="#fbfcfc" stroke="#758b92" stroke-width="2"/>`
+        : "";
     const marker = x(state.step - 1);
     $("skyline").innerHTML =
-      `<title id="skyline-title">${names[state.policy]} on query ${escape(trace.id)}</title><desc id="skyline-description">${steps.length} evaluated blocks. At step ${state.step}, the ninth score is ${current.ninth_score}, tenth score ${current.kth_score}, and next unseen bound ${current.next_bound ?? "exhausted"}. Exact values follow in the trace table.</desc>${grid}<path d="${bound}" fill="none" stroke="#536367" stroke-width="2"/><path d="${tenth}" fill="none" stroke="#758b92" stroke-width="2" stroke-dasharray="5 5"/><path d="${ninth}" fill="none" stroke="#6d3042" stroke-width="3"/><path d="M${marker} 16V300" stroke="#6d3042" stroke-width="1" stroke-dasharray="3 4"/><circle cx="${marker}" cy="${y(current.ninth_score ?? 0)}" r="5" fill="#6d3042"/>`;
+      `<title id="skyline-title">${names[state.policy]} on query ${escape(trace.id)}</title><desc id="skyline-description">${blockCount(steps.length)} evaluated. At step ${state.step}, the ninth score is ${current.ninth_score}, tenth score ${current.kth_score}, and next unseen bound ${current.next_bound ?? "exhausted"}. Exact values follow in the trace table.</desc>${grid}${lonePoints}<path d="${bound}" fill="none" stroke="#536367" stroke-width="2"/><path d="${tenth}" fill="none" stroke="#758b92" stroke-width="2" stroke-dasharray="5 5"/><path d="${ninth}" fill="none" stroke="#6d3042" stroke-width="3"/><path d="M${marker} 16V300" stroke="#6d3042" stroke-width="1" stroke-dasharray="3 4"/><circle cx="${marker}" cy="${y(current.ninth_score ?? 0)}" r="5" fill="#6d3042"/>`;
     $("step-counter").textContent =
       `Block ${integer(state.step)} of ${integer(steps.length)}`;
     $("last-block-label").textContent =
-      `${integer(steps.length)} blocks at this policy’s stop`;
+      `${blockCount(steps.length)} at this policy’s stop`;
     $("trace-step").max = steps.length;
     $("trace-step").value = state.step;
     $("trace-step-value").textContent = integer(state.step);

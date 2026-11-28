@@ -35,9 +35,22 @@ Spoken VoiceOver/NVDA, print behavior, clipboard contents, every rich-text comma
 
 ## Publication and performance
 
-Pending: explicit per-file privacy/license review, public repository, exact-head CI/Pages deployment, hosted-byte equality and official PageSpeed mobile/desktop. No email is sent by any research or QA action.
+The public package passed an explicit 71-file scope/privacy/license/history review before publication. Source, private results/contact material, QA fixtures/screenshots and publication inventories remain excluded. Subsequent observed frontend and exported-figure repairs stayed within the reviewed files and preserved the scientific freeze and numerical results.
 
-Implementation and performance observations will identify their actual commit and date; later frontend fixes do not retroactively inherit an older PageSpeed score.
+Repository: https://github.com/Harsh23Kashyap/postings-console · Site: https://harsh23kashyap.github.io/postings-console/
+
+Runtime/figure implementation `3fff3e77eb928dd5ae31361c242171e1a29bdca4` passed [CI and Pages](https://github.com/Harsh23Kashyap/postings-console/actions/runs/46099347245). All 24 hosted files (1,412,156 bytes) matched the local build byte-for-byte. CI ran the recorded dated nightly's native correctness fixtures, the independent Python fixtures, public scalar recount, JS syntax and static package checks. Public CI explicitly skips the nine private frozen source/index/binary inputs; their separate local validation is retained.
+
+Hosted Chrome confirmed the corrected one-block trace and the normal certificate trace. A correctly targeted actual 390px viewport passed at 200% and 250% text scale with 390px document width, matching large-text layout and both extra single-sample markers. An earlier background-tab viewport attempt stayed 1512px and is not phone evidence. Text was reset to 100%, the temporary override cleared, and default query/certificate restored at actual 1512px with matching document width. Both standalone SVG names were observed in hosted native AX after refreshing the older browser-cached versions; SVG geometry and PNG bytes are unchanged.
+
+Official PageSpeed reports displayed 28 November 2026, 08:15:28 GMT+05:30, Lighthouse 13.6.0, for that implementation:
+
+| Device | Performance | Accessibility | Best practices | SEO | FCP / LCP | TBT | CLS | Speed index |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+| [Mobile](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-postings-console/utrwezfwiyo2udozzmex7i?form_factor=mobile) | 100 | 100 | 100 | 100 | 956 / 956 ms | 0 ms | 0 | 2,410 ms |
+| [Desktop](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-postings-console/utrwezfwiyo2udozzmex7i?form_factor=desktop) | 100 | 100 | 100 | 100 | 278 / 278 ms | 0 ms | 0 | 486 ms |
+
+The integer timings come from each report's visible calculator link. Both have no field/CrUX data and retain an estimated 91 KiB cache-lifetime advisory. Scores describe single lab sessions and do not resolve the earlier incomplete contrast checks or replace spoken assistive-technology testing. Initial pre-fix lab evidence is retained privately with its own implementation; no causal performance gain is inferred from the score difference. Later report-only commits preserve the tested runtime files rather than inheriting these scores for a new implementation.
 
 ## Repairs during native review
 
@@ -49,6 +62,6 @@ At phone 250%, a radio label's min-content width exceeded its available grid tra
 
 ## Single-sample display repair after initial deployment
 
-Hosted Chrome exposed a one-evaluated-block trace where line-only paths left the bound/tenth series without visible marks, alongside singular block-count wording. The chart now adds explicit single-sample markers while preserving the current ninth-score marker; all three explanatory labels use singular/plural counts. Targeted local Chrome verified query 327750 / alpha 0.25 with three visible markers, one-block text and unchanged 0/10 overlap, then the 202-block certificate case with no extra single-sample marks, unchanged 34,420 products and 10/10 overlap. This frontend-only change does not touch scientific files or numeric derivatives. New exact-head deployment and hosted retest follow; earlier PageSpeed results are retained privately as pre-fix evidence.
+Hosted Chrome exposed a one-evaluated-block trace where line-only paths left the bound/tenth series without visible marks, alongside singular block-count wording. The chart now adds explicit single-sample markers while preserving the current ninth-score marker; all three explanatory labels use singular/plural counts. Targeted local Chrome verified query 327750 / alpha 0.25 with three visible markers, one-block text and unchanged 0/10 overlap, then the 202-block certificate case with no extra single-sample marks, unchanged 34,420 products and 10/10 overlap. This frontend-only change does not touch scientific files or numeric derivatives. The new deployment and targeted hosted retest passed; earlier PageSpeed results are retained privately as pre-fix evidence.
 
-The standalone SVG exports were also visually inspected in hosted Chrome. Their original native AX trees exposed unnamed images. Generated root titles, descriptions and ARIA associations now provide figure names and numeric alternatives. Both names were observed through the native local AX tree; descriptions are verified as XML/ARIA metadata, not as spoken output. Removing only that metadata recovers the exact prior SVG bytes, and both PNG files remain byte-identical. Hosted name/equality checks are performed after the final deployment.
+The standalone SVG exports were also visually inspected in hosted Chrome. Their original native AX trees exposed unnamed images. Generated root titles, descriptions and ARIA associations now provide figure names and numeric alternatives. Both names were observed through the native local AX tree; descriptions are verified as XML/ARIA metadata, not as spoken output. Removing only that metadata recovers the exact prior SVG bytes, and both PNG files remain byte-identical. Hosted native names and all-file byte equality passed after the final runtime deployment.

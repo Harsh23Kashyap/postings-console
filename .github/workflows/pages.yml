@@ -20,8 +20,10 @@ jobs:
         with:
           node-version: '24'
       - run: python3 -m pip install -r requirements.txt
+      - name: Install the recorded dated Rust toolchain
+        run: rustup toolchain install nightly-2026-08-29 --profile minimal
       - name: Authored native correctness fixtures
-        run: cargo test --locked --all-targets
+        run: cargo +nightly-2026-08-29 test --locked --all-targets
       - name: Independent corruption and analysis fixtures
         run: python3 -m unittest discover -s tests -v
       - name: Public numeric recount (raw source parity remains local)

@@ -22,6 +22,7 @@ Spacing uses 4/8/16/24/32/48/64px, with 12px compact data spacing. SVG coordinat
 | Body | Commissioner 16px | 400 / 1.6 |
 | Controls / labels | Commissioner 14px | 400–600 / about 1.3–1.6 |
 | Data captions | Commissioner 13px | 400 / about 1.4–1.6 |
+| Data values | Commissioner 25px | 700 / about 1.15–1.6 |
 | Small headings | Chivo 20px | 700 / 1.15 |
 | Section headings | Chivo responsive 28–40px | 700 / 1.15 |
 | Display | Chivo responsive 42–64px, phone 42px | 700 / 1.02 |

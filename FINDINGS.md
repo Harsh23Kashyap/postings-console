@@ -35,7 +35,7 @@ The certificate reduced mean scoring products from 11,805.48 to 11,315.04, but e
 
 The certificate's observed reduction in mean per-query median latency was 8.06%, with a paired 95% interval of -5.00% to 19.80%. The interval crosses zero, so this run does not establish a reliable latency improvement.
 
-These are warm resident-index observations on an Apple M4 Pro shared Mac, not an isolated serving benchmark. An unrelated CPU development replay was already running before the freeze; a brief unrelated MPS preflight also occurred in the surrounding work session and finished before held-out timing. Ordinary desktop/browser/filesystem activity continued. The coordinator deferred new heavy jobs during the held-out phase. No exact resource-contention trace was collected. `results/run-context.json` records this boundary, compiler, hardware and file timestamps; those timestamps bound serialization rather than precisely timestamping the timed loops.
+These are warm resident-index observations on an Apple M4 Pro shared Mac, not an isolated serving benchmark. An unrelated CPU development replay was already running before the freeze; a brief unrelated MPS preflight also occurred in the surrounding work session and finished before held-out timing. Ordinary desktop/browser/filesystem activity continued. The coordinator deferred new heavy jobs during the held-out phase. The three cyclic policy-order shifts do not fully balance all eight positions, so timing-order effects are another limitation. No exact resource-contention trace was collected. `results/run-context.json` records this boundary, compiler, hardware and file timestamps; those timestamps bound serialization rather than precisely timestamping the timed loops.
 
 ## Validation and application
 

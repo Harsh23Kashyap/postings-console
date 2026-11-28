@@ -112,8 +112,10 @@ def summarize():
     latency_comparison = paired_interval(values("certificate-90", "median_elapsed_ns"), values("exact", "median_elapsed_ns"))
     violations = sum(row["overlap"] < 0.9 for row in grouped["certificate-90"].values())
     reduction = exact_comparison["relative_reduction"]
+    exact_total = sum(values("exact", "total_products"))
+    certificate_total = sum(values("certificate-90", "total_products"))
     conditions = {"zero_certificate_violations": violations == 0,
-                  "at_least_20_percent_fewer_mean_products_vs_exact": reduction is not None and reduction >= 0.2}
+                  "at_least_20_percent_fewer_mean_products_vs_exact": exact_total > 0 and certificate_total * 5 <= exact_total * 4}
     primary = {"status": "inconclusive" if reduction is None else "met" if all(conditions.values()) else "missed", "conditions": conditions,
                "certificate_violations": violations, "vs_exact": exact_comparison,
                "vs_development_selected_alpha": alpha_comparison}

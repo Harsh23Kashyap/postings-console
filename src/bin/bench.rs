@@ -19,6 +19,10 @@ struct Query {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     ensure!(
+        Path::new("results/freeze.json").is_file(),
+        "a prospective freeze is required before real-query retrieval"
+    );
+    ensure!(
         args.len() == 4,
         "usage: bench INDEX.bmp QUERIES.jsonl RESULTS.jsonl"
     );
@@ -61,32 +65,41 @@ fn main() -> Result<()> {
         }
     }
     let mut output = BufWriter::new(File::create(&args[3])?);
+    let mut records = Vec::with_capacity(queries.len() * policies.len() * 3);
     for repeat in 0..3 {
         for (position, query) in queries.iter().enumerate() {
             for offset in 0..policies.len() {
                 let policy = policies[(offset + repeat) % policies.len()];
-                let trace = repeat == 0 && position < 4;
                 let start = Instant::now();
                 let result = search(&query.query, &index, &forward, policy, false)?;
                 let elapsed = start.elapsed().as_nanos();
-                let mut record = json!({"query_id": query.id, "repeat": repeat, "policy": policy.name(),
-                    "elapsed_ns": elapsed, "outcome": result});
-                if trace {
-                    let traced = search(&query.query, &index, &forward, policy, true)?;
-                    ensure!(
-                        traced.hits == result.hits && traced.counters == result.counters,
-                        "trace changed computation"
-                    );
-                    record["outcome"]["trace"] = serde_json::to_value(traced.trace)?;
-                }
-                serde_json::to_writer(&mut output, &record)?;
-                writeln!(output)?;
+                records.push(
+                    json!({"query_id": query.id, "repeat": repeat, "policy": policy.name(),
+                    "elapsed_ns": elapsed, "outcome": result}),
+                );
             }
             if position % 25 == 0 {
                 eprintln!("repeat {repeat}, query {position}/{}", queries.len());
             }
         }
-        output.flush()?;
     }
+    // Trace extraction follows every timed repeat, so it cannot warm an upcoming request.
+    for (position, query) in queries.iter().take(4).enumerate() {
+        for (policy_index, &policy) in policies.iter().enumerate() {
+            let traced = search(&query.query, &index, &forward, policy, true)?;
+            let record = &mut records[position * policies.len() + policy_index];
+            ensure!(
+                serde_json::to_value(&traced.hits)? == record["outcome"]["hits"]
+                    && serde_json::to_value(&traced.counters)? == record["outcome"]["counters"],
+                "post-timing trace changed computation"
+            );
+            record["outcome"]["trace"] = serde_json::to_value(traced.trace)?;
+        }
+    }
+    for record in records {
+        serde_json::to_writer(&mut output, &record)?;
+        writeln!(output)?;
+    }
+    output.flush()?;
     Ok(())
 }

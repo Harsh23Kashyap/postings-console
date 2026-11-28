@@ -116,5 +116,12 @@ fn main() -> Result<()> {
         footprint(Path::new("source"))? + footprint(Path::new("data"))? <= 10_000_000_000,
         "post-build footprint cap violation"
     );
+    println!(
+        "{}",
+        serde_json::json!({"documents": index.num_documents(),
+        "terms": index.posting_lists().len(), "block_size": blocked.block_size,
+        "blocks": blocked.data.len(), "index_bytes": fs::metadata(&args[2])?.len(),
+        "builder": "pinned native BMP IndexBuilder and fwd2bfwd; owned capped serialization"})
+    );
     Ok(())
 }

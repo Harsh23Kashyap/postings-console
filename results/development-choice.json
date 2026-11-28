@@ -1,0 +1,45 @@
+{
+  "selected_policy": "alpha-1.00",
+  "development_queries": 200,
+  "candidates": [
+    {
+      "policy": "alpha-0.25",
+      "minimum_overlap": 0.0,
+      "all_queries_at_least_90_percent": false,
+      "mean_products": 10124.095
+    },
+    {
+      "policy": "alpha-0.50",
+      "minimum_overlap": 0.0,
+      "all_queries_at_least_90_percent": false,
+      "mean_products": 10475.645
+    },
+    {
+      "policy": "alpha-0.75",
+      "minimum_overlap": 0.2,
+      "all_queries_at_least_90_percent": false,
+      "mean_products": 12373.2
+    },
+    {
+      "policy": "alpha-0.90",
+      "minimum_overlap": 0.5,
+      "all_queries_at_least_90_percent": false,
+      "mean_products": 15228.665
+    },
+    {
+      "policy": "alpha-0.95",
+      "minimum_overlap": 0.7,
+      "all_queries_at_least_90_percent": false,
+      "mean_products": 16629.1
+    },
+    {
+      "policy": "alpha-1.00",
+      "minimum_overlap": 1.0,
+      "all_queries_at_least_90_percent": true,
+      "mean_products": 18289.575
+    }
+  ],
+  "rule": "fewest mean total products among alpha controls with at least 90% overlap on every development query; larger alpha breaks ties",
+  "chosen_at_utc": "2026-11-28T02:04:21.434583+00:00",
+  "development_cases_sha256": "6096637c8b9d8549839d1431909e9ae9d6ce94d08da35e70abcdee558115eeff"
+}

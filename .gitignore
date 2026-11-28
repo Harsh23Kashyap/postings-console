@@ -4,7 +4,10 @@ results/private/
 results/completion-fragment.json
 website/qa/
 website/node_modules/
+website/dist/
 __pycache__/
 *.pyc
 .DS_Store
 .venv/
+.ruff_cache/
+analysis/

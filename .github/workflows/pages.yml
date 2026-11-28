@@ -1,0 +1,44 @@
+name: Validate and publish Postings Console
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: python3 -m pip install -r requirements.txt
+      - name: Authored native correctness fixtures
+        run: cargo test --locked --all-targets
+      - name: Independent corruption and analysis fixtures
+        run: python3 -m unittest discover -s tests -v
+      - name: Public numeric recount (raw source parity remains local)
+        run: python3 scripts/validate_public.py
+      - run: python3 website/build.py
+      - run: node --check website/app.js
+      - run: python3 website/check.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publish the static replay
+        id: deployment
+        uses: actions/deploy-pages@v4

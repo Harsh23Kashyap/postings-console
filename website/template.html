@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A measured block-max pruning extension: compare exact search, fixed alpha stopping and a nine-of-ten membership certificate on a genuine learned sparse index."
+    />
+    <meta name="theme-color" content="#edf2f3" />
+    <title>Postings Console · Harsh Kashyap</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/chivo/chivo-normal-100-900-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/commissioner/commissioner-oblique-0deg-12deg-100-900-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      __STYLES__
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#console">Skip to the search console</a>
+    <main id="ui-content">
+      <header class="site-header wrap">
+        <a class="wordmark" href="#top"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M3 6h9v20H3zm17 0h9v20h-9M12 11h8m-8 10h8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            /></svg
+          >Postings Console</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#console">Console</a><a href="#evidence">Evidence</a
+          ><a href="#method">Method</a
+          ><button id="motion-toggle" type="button" aria-pressed="true">
+            Motion on
+          </button>
+        </nav>
+      </header>
+      <section class="hero wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="context">Block-max pruning, with a stopping certificate</p>
+          <h1 id="hero-title">Know when<br />to stop.</h1>
+          <p class="hero-description">
+            Can an early search keep nine of the exact top ten? A bounded
+            experiment on 100,000 real indexed passages puts that claim to the
+            test.
+          </p>
+          <a class="primary-link" href="#console"
+            >Inspect a recorded search
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M3 10h13m-5-5 5 5-5 5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              /></svg
+          ></a>
+        </div>
+        <figure class="hero-figure">
+          <div id="cutaway" class="cutaway">__CUTAWAY__</div>
+          <figcaption>
+            <span>Best possible unseen score</span
+            ><button type="button" id="hero-replay">Replay the cutaway</button
+            ><small
+              >Authored mechanism sketch. Measured traces follow below.</small
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section class="result-strip wrap" aria-label="Measured study result">
+        <p id="headline-result">Loading the saved study result…</p>
+        <dl>
+          <div>
+            <dt>Corpus</dt>
+            <dd>100,000 passages</dd>
+          </div>
+          <div>
+            <dt>Held out</dt>
+            <dd>800 queries</dd>
+          </div>
+          <div>
+            <dt>Target</dt>
+            <dd>9 of 10 exact members</dd>
+          </div>
+        </dl>
+      </section>
+      <section
+        class="console wrap section"
+        id="console"
+        aria-labelledby="console-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="context">The application</p>
+            <h2 id="console-title">Watch a search stop.</h2>
+            <p>
+              Blocks arrive in order of their best possible score. The ninth
+              result can certify nine memberships before the tenth is settled.
+            </p>
+          </div>
+          <p class="small-note">
+            Saved native measurements.<br />No browser inference or live corpus
+            search.
+          </p>
+        </div>
+        <div id="load-status" class="load-status" role="status">
+          Loading verified numeric results…
+        </div>
+        <p id="case-status" class="sr-only" role="status"></p>
+        <fieldset id="app-controls" disabled>
+          <legend class="sr-only">Recorded query and stopping policy</legend>
+          <div class="query-controls">
+            <div>
+              <label for="trace-query">Recorded trace</label
+              ><select id="trace-query" aria-describedby="query-description">
+                <option>Loading queries…</option>
+              </select>
+            </div>
+            <p id="query-description" class="caption">
+              Eight trace cases are selected by the frozen cohort order, rather
+              than by their outcome.
+            </p>
+          </div>
+          <div
+            id="policy-controls"
+            class="policy-grid"
+            role="group"
+            aria-label="Stopping policy"
+          ></div>
+        </fieldset>
+        <div class="console-body" id="console-body" aria-busy="true">
+          <figure class="skyline-panel">
+            <div class="figure-head">
+              <h3>What can the unseen blocks contain?</h3>
+              <span id="step-counter" class="numeric">—</span>
+            </div>
+            <div class="legend">
+              <span><i class="line-bound"></i>Next unseen upper bound</span
+              ><span><i class="line-ninth"></i>Ninth current score</span
+              ><span><i class="line-tenth"></i>Tenth current score</span>
+            </div>
+            <svg
+              id="skyline"
+              viewBox="0 0 800 320"
+              role="img"
+              aria-labelledby="skyline-title skyline-description"
+            >
+              <title id="skyline-title">
+                Block-bound and result-score trace
+              </title>
+              <desc id="skyline-description">
+                Select a recorded query to load the independent-checked trace.
+              </desc>
+            </svg>
+            <div class="chart-axis">
+              <span>First evaluated block</span
+              ><span id="last-block-label">Final evaluated block</span>
+            </div>
+            <div class="trace-controls">
+              <button
+                type="button"
+                id="trace-play"
+                disabled
+                aria-pressed="false"
+              >
+                Play compressed trace</button
+              ><button
+                type="button"
+                id="trace-prev"
+                disabled
+                aria-label="Previous evaluated block"
+              >
+                Previous</button
+              ><button
+                type="button"
+                id="trace-next"
+                disabled
+                aria-label="Next evaluated block"
+              >
+                Next</button
+              ><button type="button" id="trace-end" disabled>
+                Jump to stop
+              </button>
+            </div>
+            <label class="range-label" for="trace-step"
+              >Evaluated blocks <output id="trace-step-value">—</output></label
+            ><input
+              id="trace-step"
+              type="range"
+              min="1"
+              max="1"
+              value="1"
+              disabled
+            />
+            <figcaption>
+              Playback skips intermediate steps; the slider and Previous/Next
+              inspect individual blocks. The horizontal axis counts blocks,
+              rather than elapsed time.
+            </figcaption>
+          </figure>
+          <section class="membership-panel" aria-labelledby="membership-title">
+            <p class="context" id="policy-name">Membership certificate</p>
+            <h3 id="membership-title">The returned ten.</h3>
+            <p id="stopping-reason">
+              The saved result will explain which stopping condition was met.
+            </p>
+            <div class="bound-readout">
+              <div>
+                <span>Ninth score</span><strong id="ninth-value">—</strong>
+              </div>
+              <div>
+                <span>Next unseen bound</span
+                ><strong id="bound-value">—</strong>
+              </div>
+            </div>
+            <ol
+              id="membership-tray"
+              class="membership-tray"
+              aria-label="Final returned result set"
+            ></ol>
+            <button
+              type="button"
+              id="reveal-membership"
+              aria-pressed="false"
+              disabled
+            >
+              Reveal exhaustive membership
+            </button>
+            <p class="caption" id="membership-note">
+              A score bound certifies set membership. It does not measure
+              relevance or answer correctness.
+            </p>
+            <dl class="case-facts">
+              <div>
+                <dt>Arithmetic products</dt>
+                <dd id="case-products">—</dd>
+              </div>
+              <div>
+                <dt>Observed exact overlap</dt>
+                <dd id="case-overlap">—</dd>
+              </div>
+              <div>
+                <dt>Median request time</dt>
+                <dd id="case-time">—</dd>
+              </div>
+            </dl>
+            <button type="button" class="text-action" id="export-case" disabled>
+              Download this numeric case
+            </button>
+          </section>
+        </div>
+        <details class="trace-details">
+          <summary>Inspect every recorded bound and threshold</summary>
+          <p>
+            All six trace columns are independently reconstructed from CIFF
+            postings. This table describes the selected policy’s evaluated
+            prefix.
+          </p>
+          <div
+            class="table-scroll"
+            role="region"
+            aria-label="Per-block trace table"
+            tabindex="0"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Step</th>
+                  <th scope="col">Block ID</th>
+                  <th scope="col">Block bound</th>
+                  <th scope="col">Next bound</th>
+                  <th scope="col">Ninth score</th>
+                  <th scope="col">Tenth score</th>
+                  <th scope="col">Scoring products</th>
+                </tr>
+              </thead>
+              <tbody id="trace-table-body"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button type="button" id="trace-table-prev" disabled>
+              Earlier trace rows</button
+            ><span id="trace-table-page"></span
+            ><button type="button" id="trace-table-next" disabled>
+              Later trace rows
+            </button>
+          </div>
+        </details>
+      </section>
+      <section
+        class="evidence wrap section"
+        id="evidence"
+        aria-labelledby="evidence-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="context">The comparison</p>
+            <h2 id="evidence-title">A guarantee has a cost.</h2>
+            <p>
+              Fixed alpha can stop more aggressively. The useful comparison
+              includes its errors, the exact control and the work of computing
+              every bound.
+            </p>
+          </div>
+          <a class="text-action" href="#all-queries">Read individual queries</a>
+        </div>
+        <div class="evidence-grid">
+          <figure>
+            <h3>Work against exact overlap</h3>
+            <svg
+              id="frontier"
+              viewBox="0 0 660 360"
+              role="img"
+              aria-labelledby="frontier-title"
+            >
+              <title id="frontier-title">
+                Mean product count versus exact-set overlap
+              </title>
+            </svg>
+            <figcaption id="frontier-caption">
+              All eight prespecified arms use the same index, query preparation
+              and audited driver.
+            </figcaption>
+          </figure>
+          <figure>
+            <h3>Where the arithmetic goes</h3>
+            <div class="legend">
+              <span><i class="key-bound"></i>Bound products</span
+              ><span><i class="key-scored"></i>Scoring products</span>
+            </div>
+            <div id="work-bars" class="work-bars"></div>
+            <figcaption>
+              Products count integer multiplications. Heap operations, sorting
+              and certificate checks also cost time; they are included in
+              request latency.
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="distribution">
+          <div class="figure-head">
+            <h3>Does the saving reach most queries?</h3>
+            <span id="saving-summary" class="caption"></span>
+          </div>
+          <svg
+            id="saving-histogram"
+            viewBox="0 0 1000 240"
+            role="img"
+            aria-labelledby="saving-title"
+          >
+            <title id="saving-title">
+              Per-query certificate product reduction relative to exact search
+            </title>
+          </svg>
+          <p class="caption" id="saving-interval"></p>
+          <figcaption>
+            The same 800 held-out queries, including zero-saving and
+            zero-positive cases. No favorable case is removed.
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="all-queries wrap section"
+        id="all-queries"
+        aria-labelledby="query-table-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="context">Every query</p>
+            <h2 id="query-table-title">The awkward cases stay in.</h2>
+          </div>
+          <p class="small-note">
+            Request time is the median of three repeats.<br />These are repeated
+            measurements, not extra queries.
+          </p>
+        </div>
+        <div class="table-filters">
+          <div>
+            <label for="case-search">Find a query ID</label
+            ><input
+              id="case-search"
+              type="search"
+              placeholder="Query ID"
+              autocomplete="off"
+            />
+          </div>
+          <div>
+            <label for="case-policy">Compare policy</label
+            ><select id="case-policy"></select>
+          </div>
+          <div>
+            <label for="case-outcome">Show</label
+            ><select id="case-outcome">
+              <option value="all">All held-out queries</option>
+              <option value="below">Below 90% overlap</option>
+              <option value="no-saving">No product saving</option>
+              <option value="zero-positive">
+                No positive-scoring passages
+              </option>
+            </select>
+          </div>
+          <button type="button" id="reset-filters">Reset filters</button>
+        </div>
+        <p id="case-count" class="caption" role="status"></p>
+        <div
+          class="table-scroll"
+          role="region"
+          aria-label="Held-out query measurements"
+          tabindex="0"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Query ID</th>
+                <th scope="col">Exact overlap</th>
+                <th scope="col">Total products</th>
+                <th scope="col">Saving vs exact</th>
+                <th scope="col">Blocks scored</th>
+                <th scope="col">Median time</th>
+              </tr>
+            </thead>
+            <tbody id="case-table-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button type="button" id="previous-page">Previous page</button
+          ><span id="page-count">—</span
+          ><button type="button" id="next-page">Next page</button>
+        </div>
+        <div id="empty-cases" class="empty-state" hidden>
+          <svg viewBox="0 0 80 52" aria-hidden="true">
+            <path
+              d="M8 8h64v36H8zm12 12h24m-24 8h16m20-4 12 12m0-12L56 36"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <p>No query matches these filters.</p>
+          <button type="button" id="empty-reset">
+            Show all held-out queries
+          </button>
+        </div>
+      </section>
+      <section
+        class="method wrap section"
+        id="method"
+        aria-labelledby="method-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="context">Read the boundaries</p>
+            <h2 id="method-title">A bounded study, with its limits.</h2>
+          </div>
+          <p class="small-note">
+            Inspired by Mallia, Suel & Tonellotto,<br />Faster Learned Sparse
+            Retrieval with Block-Max Pruning.
+          </p>
+        </div>
+        <div class="method-list">
+          <details>
+            <summary>What the certificate guarantees</summary>
+            <div>
+              <p>
+                Each block upper bound is the sum of query-weighted per-term
+                maximum impacts. Every unseen document’s score is at most the
+                largest unseen block bound. If the ninth current score is
+                strictly above that bound, nine returned documents must belong
+                to the exact top ten.
+              </p>
+              <p>
+                Strict comparison handles tied scores conservatively. Integer
+                BP-order document ID breaks ranking ties. The guarantee concerns
+                set membership under the checked index and scoring assumptions;
+                it gives no promise about relevance, rank order or generated
+                answers.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>What ran, and what changed from the artifact</summary>
+            <div>
+              <p>
+                The genuine corpus is the first 100,000 documents in the
+                released BP-ordered uniCOIL-TILDE quantized CIFF index. It is a
+                bounded prefix, not a representative sample of the complete
+                collection. Native BMP builders produce 64-document blocks and
+                uncompressed block maxima.
+              </p>
+              <p>
+                All arms share one audited driver with u32 scores, complete
+                block handling and deterministic score/ID ordering. Authored
+                fixtures expose single/final-block and tie behavior in the
+                pinned main-branch source. This is a source-level engineering
+                study, not a reproduction of the paper’s full-corpus timings or
+                a verdict on its published numerical results.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>The frozen comparison and uncertainty</summary>
+            <div>
+              <p>
+                A deterministic hash selects 200 development and 800 held-out
+                queries from the released development file. Six alpha controls,
+                exact BMP and the 90% certificate are fixed before scoring.
+                Development chooses a single alpha comparator using every-query
+                overlap and mean arithmetic products.
+              </p>
+              <p>
+                The primary target requires zero certificate violations and at
+                least 20% fewer mean bound-plus-scoring products than exact.
+                Three timing repeats stay grouped by query; paired intervals use
+                2,000 query resamples. Timing includes preparation, bound
+                generation, sorting, scoring and heap work on a shared Mac. It
+                is not an isolated serving benchmark.
+              </p>
+              <p id="comparison-details">
+                The saved result will supply the selected comparator and
+                frozen-target outcome.
+              </p>
+            </div>
+          </details>
+          <details id="sources">
+            <summary>Sources, numerical files and reproducibility</summary>
+            <div>
+              <p>
+                <a
+                  href="https://research.engineering.nyu.edu/~suel/papers/pulse-sigir24.pdf"
+                  >Read the author-hosted paper</a
+                >
+                ·
+                <a
+                  href="https://github.com/pisa-engine/BMP/tree/67ad8c683fbc0c30145d1ee42c1dffbed8b12332"
+                  >Pinned native BMP source</a
+                >
+                ·
+                <a
+                  href="https://huggingface.co/datasets/pisa-engine/ciff-hub/tree/b5378954a58cb1cc46019618451d6402cd65f8d6"
+                  >Released quantized index</a
+                >
+              </p>
+              <p>
+                Raw CIFF, query vectors/text, passage text, PDFs and private QA
+                remain outside this website. Original MS MARCO non-commercial
+                research terms are separate from the code license. The
+                independent checker parses retained postings and reconstructs
+                every measured policy result, bound/scoring product count and
+                displayed trace field.
+              </p>
+              <p>
+                <a id="repo-link" href="__REPO_URL__"
+                  >Source, frozen protocol and numeric results</a
+                >
+                ·
+                <a href="figures/policy-comparison.svg"
+                  >Policy comparison figure</a
+                >
+                ·
+                <a href="figures/first-held-out-trace.svg"
+                  >First held-out trace figure</a
+                >
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <footer class="wrap">
+        <p>Built by Harsh Kashyap with Codex assistance.</p>
+        <p>The original authors have not reviewed or endorsed this study.</p>
+      </footer>
+    </main>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="cur-dot" aria-hidden="true"></div>
+    <div class="cur-ring" aria-hidden="true"></div>
+    __EDITOR__
+    <script src="app.js" defer></script>
+  </body>
+</html>

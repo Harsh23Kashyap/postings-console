@@ -1,0 +1,28 @@
+{
+  "files": {
+    "app.js": "56396ed2a39309e0cf333641f68cd7eee077664749d2d0160d0dc80d497587e2",
+    "data.json": "355acbed5454258d92e5145429f4c63ac65a5426f45f36716163a3fdbaab9a13",
+    "favicon.svg": "9c797f66b5d9671805217d394cac73d36542b8f2482befb8fca451b3ae633300",
+    "figures/first-held-out-trace.png": "b4d513779e6b7388612de29445a21c3a30f7c62cfae2bc923649465ff2abfef2",
+    "figures/first-held-out-trace.svg": "84c78d99f7d586c0bc7630da54aa3233bb97c1bf927183f1072d75ec99194cd1",
+    "figures/policy-comparison.png": "05766aab78ae2b1aeb858210fe40e30b920c6dd75daed7e386a88bf9eae76476",
+    "figures/policy-comparison.svg": "0f012a866bd4980ddcef58ed7d42a36e0771e50f9c12d49a9a1516e579e16ded",
+    "fonts/chivo/OFL.txt": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+    "fonts/chivo/SOURCE.txt": "dbe275165faa4532cdcbada1f463607a71204fcc98be97c81f861a41ef8e11cf",
+    "fonts/chivo/chivo-normal-100-900-latin.woff2": "4b1f32027ce991997893f63a6b3bfd6ed887f1628b7baa2d3390d86bc67f6e28",
+    "fonts/chivo/font-face.css": "4edf1b3ee60bc54bff1ad701337a3bc151eb5b56336e8148a659cf2dde94c21b",
+    "fonts/commissioner/OFL.txt": "4b08a107309a2f4beb9e2ecc10a6af6836fdbbad4d770f4431db8b5e8f3abaa8",
+    "fonts/commissioner/SOURCE.txt": "2dfddae78d8ce7f959627946683531cad6477190bd28ea3cc42eb7332fb17ff0",
+    "fonts/commissioner/commissioner-oblique-0deg-12deg-100-900-latin.woff2": "186ed97ef5a3022728bed8f19dae530a6f959859e1e04ea168c818377e8b100f",
+    "fonts/commissioner/font-face.css": "1be733e83e0d4b9772a32f1cacbe7de4a2d08701b42f73d3a97e7a142917261f",
+    "index.html": "bc2f8e3136879281f309aaf52429b3c0d4677fe64494fa772277deebd5e659a7",
+    "traces/dev-01.json": "18f54c896360c6bcd94850b827c9225c919976413b5cc59e2931a9b0c1c8794d",
+    "traces/dev-02.json": "f2741b5d993238550e3e2b1f0a0fa02ce400fb212acfbdd141b89da88b59e281",
+    "traces/dev-03.json": "4c648d34c5772fb1979fd70a33eb5a85d5d4382f00549b6789c1b0216b5a40d2",
+    "traces/dev-04.json": "cd2e853e40d9ed5384d8edcc41e58759d367bad92e8b7dfec51fe42ac25b52eb",
+    "traces/test-01.json": "2db1722b3b9e02ab1386d35b19f7f9c9526280b1716d55c3a76384274f866b73",
+    "traces/test-02.json": "a01da862201c70dea4597457a139ff5d21da4cd63e143e86b7fc974b88cce47c",
+    "traces/test-03.json": "4bc7c582fc653d8804cc790139ccf58ce94ec549d8a36647d10879fc6ce12fd2",
+    "traces/test-04.json": "f233417a5481ca1b5d45a1aba15055dcaefd4c269b10670a0bae4db7f2f55dac"
+  }
+}

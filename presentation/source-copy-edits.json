@@ -1,0 +1,18 @@
+{
+  "baseline": "1334fe24fba311a25e95991a72754586581d7583",
+  "workflow": ".github/workflows/presentation-refresh.yml",
+  "files": {
+    "README.md": {
+      "before": "69784da8f806c8ed3cd31b6466e0e86d6b81457e293ea96818d778a15c2d9aac",
+      "after": "360618bc8856cdec59313628d88f68a67977bd6be035d598dd0238a92c856e88"
+    },
+    "ui-src/template.html": {
+      "before": "4048de044d639846ee00ac10a980e00b78b565a724c57b511f2db699219aa128",
+      "after": "ca25beea0e867ee782535db01ca45f82a74a62e26e90a8239aa67a9e03277041"
+    },
+    "website/template.html": {
+      "before": "23fa9b8623c9f27bbf39bfff2e365280970c4bd8218ff7d26e7c21e9214a27b8",
+      "after": "00601b36767c776555fbbb062b66d40d8ebd5a32e59847dcfc4de93456f4a680"
+    }
+  }
+}

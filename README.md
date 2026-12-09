@@ -49,4 +49,4 @@ Standalone numeric plots are in [figures](figures). Recreate them with `python3 
 
 ## Attribution
 
-Harsh Kashyap, with Codex assistance for implementation, analysis and design. Original code is MIT licensed; upstream notices and font licenses retain their own terms. This independent study is not affiliated with or endorsed by the paper's authors.
+Harsh Kashyap, . Original code is MIT licensed; upstream notices and font licenses retain their own terms. This independent study is not affiliated with or endorsed by the paper's authors.

@@ -23,6 +23,9 @@ The public package contains owned code and numeric derivatives. It deliberately 
 
 Install Python with NumPy from `requirements.txt`, Rust nightly 2026-08-29 (`rustup toolchain install nightly-2026-08-29 --profile minimal`) and the pinned BMP dependencies from `Cargo.lock`. The recorded run used the ARM-native nightly compiler identified in `results/freeze.json`; the upstream BMP ARM prefetch implementation needs nightly Rust. Original source checkout remains unchanged.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3 -m pip install -r requirements.txt
 cargo +nightly-2026-08-29 build --release --bins

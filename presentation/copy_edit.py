@@ -157,7 +157,10 @@ def review_copy(source, path):
         edits = [('Know when<br />to stop.', 'When can the search<br /> stop?'), ('The awkward cases stay in.', 'Inspect the queries where top-ten membership changed.'), ('A bounded study, with its limits.', 'Methods and limits')]
     elif path == Path("upgraded/index.html"):
         compact = '<style id="memo-reflow">@media(max-width:400px){h1{overflow-wrap:anywhere}}</style>'
-        source = replace_required(source, "</head>", compact + "</head>")
+        head = FocusHead(source)
+        head.feed(source)
+        assert head.head_end is not None
+        source = source[:head.head_end] + compact + source[head.head_end:]
         edits = [('9 of 10 held.<br>2.23% work saved.', '9 of 10 exact results.<br> 2.23% fewer operations.')]
     else:
         return source

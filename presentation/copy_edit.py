@@ -1,7 +1,7 @@
 """Apply reviewed copy edits to HTML text without changing scripts or saved data."""
 from pathlib import Path
 from html.parser import HTMLParser
-import argparse, hashlib, json, re
+import argparse, base64, hashlib, json, re
 
 REPLACEMENTS = {
     'What it set out to do.': 'Research question.',
@@ -124,15 +124,57 @@ def visible_focus(source):
     style='<style id="study-focus-visibility">\n@layer study-focus-visibility {\n  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {\n    outline: 2px solid #ffffff !important;\n    outline-offset: 2px !important;\n    box-shadow: 0 0 0 4px #24342d !important;\n  }\n}\n</style>\n'
     return source[:parser.head_end]+style+source[parser.head_end:]
 
+def replace_required(source, old, new):
+    assert source.count(old) == 1, "Published application source changed: " + old
+    return source.replace(old, new, 1)
+
+
+def fix_retry(script):
+    old = "if(loading)return;loading=true;$(\'retry\').hidden=true;"
+    start = "if(loading)return;loading=true;const retry=$(\'retry\');retry.setAttribute(\'aria-disabled\',\'true\');"
+    script = replace_required(script, old, start)
+    # Transfer focus after the case is ready. A reader who moved elsewhere keeps focus.
+    ready = 'policy'
+    fragment = "if(document.activeElement===retry)document.getElementById(" + repr(ready) + ").focus({preventScroll:true});retry.hidden=true;"
+    script = replace_required(script, "}catch(e){$('decision')", fragment + "}catch(e){$('decision')")
+    script = replace_required(script, "finally{loading=false;}", "finally{retry.removeAttribute('aria-disabled');loading=false;}")
+    return script
+
+
+def patch_application(root):
+    directory = root / "upgraded"
+    script = directory / "review.js"
+    previous = script.read_bytes()
+    changed = fix_retry(previous.decode()).encode()
+    script.write_bytes(changed)
+    encoded = lambda value: "sha256-" + base64.b64encode(hashlib.sha256(value).digest()).decode()
+    entry = directory / "index.html"
+    entry.write_text(replace_required(entry.read_text(), encoded(previous), encoded(changed)))
+
+
+def review_copy(source, path):
+    if path in (Path("index.html"), Path("original/index.html")):
+        edits = [('Know when<br />to stop.', 'When can the search<br /> stop?'), ('The awkward cases stay in.', 'Inspect the queries where top-ten membership changed.'), ('A bounded study, with its limits.', 'Methods and limits')]
+    elif path == Path("upgraded/index.html"):
+        edits = [('9 of 10 held.<br>2.23% work saved.', '9 of 10 exact results.<br> 2.23% fewer scoring and bound operations.')]
+    else:
+        return source
+    for old, new in edits:
+        source = replace_required(source, old, new)
+    return source
+
+
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
+    patch_application(root)
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
-        if path.name == "index.html": new=visible_focus(new)
+        if path.name == "index.html":
+            new=review_copy(visible_focus(new), path.relative_to(root))
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)

@@ -156,7 +156,9 @@ def review_copy(source, path):
     if path in (Path("index.html"), Path("original/index.html")):
         edits = [('Know when<br />to stop.', 'When can the search<br /> stop?'), ('The awkward cases stay in.', 'Inspect the queries where top-ten membership changed.'), ('A bounded study, with its limits.', 'Methods and limits')]
     elif path == Path("upgraded/index.html"):
-        edits = [('9 of 10 held.<br>2.23% work saved.', '9 of 10 exact results.<br> 2.23% fewer scoring and bound operations.')]
+        compact = '<style id="memo-reflow">@media(max-width:400px){h1{overflow-wrap:anywhere}}</style>'
+        source = replace_required(source, "</head>", compact + "</head>")
+        edits = [('9 of 10 held.<br>2.23% work saved.', '9 of 10 exact results.<br> 2.23% fewer operations.')]
     else:
         return source
     for old, new in edits:

@@ -1,5 +1,7 @@
 # Postings Console
 
+[Interactive review](https://harsh23kashyap.github.io/postings-console/upgraded/)
+
 [Open the console](https://harsh23kashyap.github.io/postings-console/) · [Repository](https://github.com/Harsh23Kashyap/postings-console)
 
 A bounded learned-sparse retrieval study and interactive search replay, built around the native BMP index from Mallia, Suel and Tonellotto's [SIGIR 2024 paper](https://doi.org/10.1145/3626772.3657906).
